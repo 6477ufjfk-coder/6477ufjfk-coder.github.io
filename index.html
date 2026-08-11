@@ -1,41 +1,136 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html><html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>موقعي الأول</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>موقعي الأول 🚀</title>  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            background: #f2f2f2;
-            padding: 50px;
-        }
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #101828, #1d4ed8);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
 
-        h1 {
-            color: #333;
-        }
+    .container {
+      width: 100%;
+      max-width: 700px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px 25px;
+      border-radius: 25px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    }
 
-        button {
-            padding: 12px 25px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-    </style>
-</head>
+    h1 {
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
 
-<body>
+    p {
+      font-size: 18px;
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
 
-    <h1>مرحباً بك في موقعي 🚀</h1>
-    <p>هذا أول موقع أصنعه باستخدام Termux!</p>
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
 
-    <button onclick="alert('أهلاً بك 😎')">
-        اضغط هنا
-    </button>
+    button {
+      border: none;
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      background: white;
+      color: #1d4ed8;
+      font-weight: bold;
+      transition: 0.2s;
+    }
 
-</body>
+    button:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    #message {
+      margin-top: 25px;
+      min-height: 30px;
+      font-weight: bold;
+    }
+
+    .card {
+      margin-top: 30px;
+      padding: 20px;
+      border-radius: 15px;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+  </style></head><body>  <main class="container"><h1>مرحباً بك في موقعي 🚀</h1>
+
+<p>
+  هذا أول موقع أصنعه باستخدام Termux وGitHub Pages!
+</p>
+
+<div class="buttons">
+  <button onclick="showMessage()">
+    اضغط هنا 👋
+  </button>
+
+  <button onclick="changeTitle()">
+    غيّر العنوان ✨
+  </button>
+
+  <button onclick="showTime()">
+    الوقت الحالي 🕐
+  </button>
+</div>
+
+<div class="card">
+  <div id="message">اضغط على أحد الأزرار لتجربة الموقع.</div>
+</div>
+
+<footer>
+  تم إنشاء هذا الموقع بواسطة 6477ufjfk-coder ❤️
+</footer>
+
+  </main>  <script>
+    function showMessage() {
+      document.getElementById("message").textContent =
+        "🎉 أهلاً بك! الزر يعمل بنجاح.";
+    }
+
+    function changeTitle() {
+      document.querySelector("h1").textContent =
+        "موقعي أصبح تفاعليًا! 🔥";
+
+      document.getElementById("message").textContent =
+        "✨ تم تغيير عنوان الصفحة.";
+    }
+
+    function showTime() {
+      const now = new Date();
+
+      document.getElementById("message").textContent =
+        "🕐 الوقت الآن: " + now.toLocaleTimeString("ar");
+    }
+  </script></body>
 </html>
-	
-
