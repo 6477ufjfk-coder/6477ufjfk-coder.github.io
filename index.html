@@ -1,0 +1,388 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  <title>📰 صفحة أخبار</title>  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      color: #111827;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 650px;
+      margin: auto;
+      padding: 18px 14px 35px;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .logo {
+      font-size: 34px;
+      font-weight: bold;
+    }
+
+    .subtitle {
+      color: #6b7280;
+      margin-top: 8px;
+      font-size: 15px;
+    }
+
+    /* البحث */
+
+    .search-box {
+      display: flex;
+      background: white;
+      border-radius: 28px;
+      padding: 5px;
+      border: 1px solid #ddd;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    }
+
+    .search-box input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: none;
+      padding: 13px;
+      font-size: 16px;
+      background: transparent;
+    }
+
+    .search-box button {
+      border: 0;
+      background: #2563eb;
+      color: white;
+      border-radius: 23px;
+      padding: 11px 18px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    /* التصنيفات */
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 15px 2px;
+      scrollbar-width: none;
+    }
+
+    .categories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category {
+      flex-shrink: 0;
+      border: 1px solid #ddd;
+      background: white;
+      border-radius: 20px;
+      padding: 9px 15px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .category.active {
+      background: #2563eb;
+      color: white;
+      border-color: #2563eb;
+    }
+
+    /* عنوان الأخبار */
+
+    .section-title {
+      font-size: 23px;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+
+    /* بطاقات الأخبار */
+
+    .news-card {
+      display: block;
+      text-decoration: none;
+      color: #111827;
+      background: white;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    }
+
+    .news-card:active {
+      transform: scale(0.98);
+    }
+
+    .news-card h2 {
+      font-size: 17px;
+      line-height: 1.6;
+      margin: 0 0 8px;
+    }
+
+    .news-card p {
+      color: #6b7280;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .news-date {
+      display: block;
+      margin-top: 10px;
+      color: #9ca3af;
+      font-size: 12px;
+    }
+
+    .loading {
+      text-align: center;
+      background: white;
+      border-radius: 16px;
+      padding: 25px;
+      color: #6b7280;
+    }
+
+    .error {
+      background: #fff7ed;
+      color: #9a3412;
+      padding: 18px;
+      border-radius: 15px;
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    footer {
+      text-align: center;
+      color: #9ca3af;
+      font-size: 13px;
+      margin-top: 35px;
+    }
+  </style></head><body>  <div class="container"><header>
+  <div class="logo">📰 صفحة أخبار</div>
+
+  <div class="subtitle">
+    آخر الأخبار من الإنترنت في مكان واحد
+  </div>
+</header>
+
+<!-- البحث -->
+
+<form class="search-box" onsubmit="searchNews(event)">
+  <input
+    id="searchInput"
+    type="search"
+    placeholder="ابحث عن خبر..."
+    autocomplete="off"
+  >
+
+  <button type="submit">
+    بحث
+  </button>
+</form>
+
+<!-- التصنيفات -->
+
+<div class="categories">
+
+  <button class="category active" onclick="loadCategory('الجزائر', this)">
+    🇩🇿 الجزائر
+  </button>
+
+  <button class="category" onclick="loadCategory('العالم', this)">
+    🌍 العالم
+  </button>
+
+  <button class="category" onclick="loadCategory('رياضة', this)">
+    ⚽ الرياضة
+  </button>
+
+  <button class="category" onclick="loadCategory('تكنولوجيا', this)">
+    💻 التكنولوجيا
+  </button>
+
+  <button class="category" onclick="loadCategory('اقتصاد', this)">
+    💰 الاقتصاد
+  </button>
+
+</div>
+
+<!-- الأخبار -->
+
+<div class="section-title">
+  🔥 آخر الأخبار
+</div>
+
+<div id="news">
+  <div class="loading">
+    جارٍ تحميل الأخبار... ⏳
+  </div>
+</div>
+
+<footer>
+  📰 صفحة أخبار — يتم تحديث الأخبار تلقائيًا
+</footer>
+
+  </div>  <script>
+
+    let currentCategory = "الجزائر";
+
+    /*
+      البحث
+    */
+
+    function searchNews(event) {
+
+      event.preventDefault();
+
+      const input = document.getElementById("searchInput");
+      const query = input.value.trim();
+
+      if (!query) {
+        input.focus();
+        return;
+      }
+
+      window.location.href =
+        "https://www.google.com/search?q=" +
+        encodeURIComponent(query + " أخبار");
+    }
+
+    /*
+      تغيير التصنيف
+    */
+
+    function loadCategory(category, button) {
+
+      currentCategory = category;
+
+      document
+        .querySelectorAll(".category")
+        .forEach(function(item) {
+          item.classList.remove("active");
+        });
+
+      button.classList.add("active");
+
+      loadNews(category);
+    }
+
+    /*
+      تحميل الأخبار
+    */
+
+    async function loadNews(category = "الجزائر") {
+
+      const newsContainer = document.getElementById("news");
+
+      newsContainer.innerHTML = `
+        <div class="loading">
+          جارٍ تحميل أخبار ${category}... ⏳
+        </div>
+      `;
+
+      const rssUrl =
+        "https://news.google.com/rss/search?q=" +
+        encodeURIComponent(category) +
+        "&hl=ar&gl=DZ&ceid=DZ:ar";
+
+      const apiUrl =
+        "https://api.rss2json.com/v1/api.json?rss_url=" +
+        encodeURIComponent(rssUrl);
+
+      try {
+
+        const response = await fetch(apiUrl);
+
+        if (!response.ok) {
+          throw new Error("News error");
+        }
+
+        const data = await response.json();
+
+        if (!data.items || data.items.length === 0) {
+          throw new Error("No news");
+        }
+
+        newsContainer.innerHTML = "";
+
+        data.items.slice(0, 12).forEach(function(article) {
+
+          const card = document.createElement("a");
+
+          card.className = "news-card";
+          card.href = article.link;
+          card.target = "_blank";
+          card.rel = "noopener noreferrer";
+
+          const title = document.createElement("h2");
+          title.textContent = article.title;
+
+          const description = document.createElement("p");
+
+          description.textContent =
+            article.description
+              ? article.description
+                  .replace(/<[^>]*>/g, "")
+                  .slice(0, 180)
+              : "اضغط لقراءة الخبر كاملًا.";
+
+          const date = document.createElement("span");
+
+          date.className = "news-date";
+
+          date.textContent =
+            article.pubDate
+              ? new Date(article.pubDate)
+                  .toLocaleString("ar-DZ")
+              : "";
+
+          card.appendChild(title);
+          card.appendChild(description);
+          card.appendChild(date);
+
+          newsContainer.appendChild(card);
+
+        });
+
+      } catch (error) {
+
+        newsContainer.innerHTML = `
+          <div class="error">
+            ⚠️ تعذر تحميل الأخبار الآن.
+            <br>
+            حاول تحديث الصفحة بعد قليل.
+          </div>
+        `;
+      }
+    }
+
+    /*
+      تحميل الأخبار عند فتح الصفحة
+    */
+
+    loadNews();
+
+    /*
+      تحديث الأخبار كل 10 دقائق
+    */
+
+    setInterval(function() {
+      loadNews(currentCategory);
+    }, 10 * 60 * 1000);
+
+  </script></body>
+</html
+
+
+
+
+
