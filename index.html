@@ -12,28 +12,26 @@
       font-family: Arial, sans-serif;
       background: #f5f7fb;
       color: #111827;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
+      padding: 25px 15px;
     }
 
-    .search-page {
+    .page {
       width: 100%;
-      max-width: 500px;
+      max-width: 600px;
+      margin: auto;
       text-align: center;
     }
 
     .logo {
-      font-size: 42px;
+      font-size: 38px;
       font-weight: bold;
-      margin-bottom: 10px;
+      margin-top: 20px;
+      margin-bottom: 8px;
     }
 
     .subtitle {
       color: #6b7280;
-      margin-bottom: 30px;
-      font-size: 16px;
+      margin-bottom: 25px;
     }
 
     .search-box {
@@ -48,82 +46,139 @@
 
     input {
       flex: 1;
+      min-width: 0;
       border: none;
       outline: none;
-      padding: 14px 16px;
-      font-size: 17px;
       background: transparent;
-      min-width: 0;
+      padding: 13px 15px;
+      font-size: 17px;
     }
 
-    button {
+    .search-button {
       border: none;
       border-radius: 25px;
-      padding: 12px 20px;
       background: #2563eb;
       color: white;
+      padding: 12px 20px;
       font-size: 16px;
       font-weight: bold;
       cursor: pointer;
     }
 
-    button:active {
+    .search-button:active {
       transform: scale(0.97);
     }
 
     .quick-buttons {
-      margin-top: 25px;
       display: flex;
       justify-content: center;
-      gap: 10px;
       flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 25px;
     }
 
     .quick-buttons button {
+      border: 1px solid #d1d5db;
       background: white;
       color: #374151;
-      border: 1px solid #d1d5db;
-      font-size: 14px;
-      padding: 10px 15px;
+      border-radius: 20px;
+      padding: 9px 14px;
+      cursor: pointer;
     }
 
-    #message {
-      margin-top: 20px;
+    /* الأخبار */
+
+    .news-section {
+      margin-top: 10px;
+      text-align: right;
+    }
+
+    .news-title {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .news-card {
+      display: block;
+      text-decoration: none;
+      color: #111827;
+      background: white;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+      transition: 0.2s;
+    }
+
+    .news-card:active {
+      transform: scale(0.98);
+    }
+
+    .news-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .news-card p {
+      margin: 0;
       color: #6b7280;
-      min-height: 20px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .news-date {
+      display: block;
+      margin-top: 8px;
+      color: #9ca3af;
+      font-size: 12px;
+    }
+
+    .loading {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      color: #6b7280;
+    }
+
+    .error {
+      background: #fff7ed;
+      color: #9a3412;
+      border-radius: 16px;
+      padding: 16px;
+      line-height: 1.7;
     }
 
     footer {
-      margin-top: 50px;
+      margin: 35px 0 15px;
       color: #9ca3af;
       font-size: 13px;
     }
 
     @media (max-width: 400px) {
       .logo {
-        font-size: 36px;
-      }
-
-      .search-box {
-        padding: 5px;
+        font-size: 32px;
       }
 
       input {
         font-size: 16px;
-        padding: 12px;
       }
 
-      button {
+      .search-button {
         padding: 11px 15px;
       }
     }
-  </style></head><body>  <main class="search-page"><div class="logo">
+  </style></head><body>  <main class="page"><div class="logo">
   🔎 Vision Search
 </div>
 
 <div class="subtitle">
-  ابحث في الإنترنت بسهولة
+  ابحث في الإنترنت وتابع آخر الأخبار
 </div>
+
+<!-- البحث -->
 
 <form class="search-box" onsubmit="searchWeb(event)">
   <input
@@ -133,34 +188,39 @@
     autocomplete="off"
   >
 
-  <button type="submit">
+  <button class="search-button" type="submit">
     بحث
   </button>
 </form>
 
 <div class="quick-buttons">
-  <button onclick="quickSearch('YouTube')">
-    ▶️ YouTube
-  </button>
-
-  <button onclick="quickSearch('GitHub')">
-    💻 GitHub
-  </button>
-
-  <button onclick="quickSearch('Wikipedia')">
-    📚 Wikipedia
-  </button>
+  <button onclick="quickSearch('YouTube')">▶️ YouTube</button>
+  <button onclick="quickSearch('GitHub')">💻 GitHub</button>
+  <button onclick="quickSearch('Wikipedia')">📚 Wikipedia</button>
 </div>
 
-<div id="message">
-  اكتب كلمة أو سؤالًا في مربع البحث 🔎
-</div>
+<!-- الأخبار -->
+
+<section class="news-section">
+
+  <div class="news-title">
+    📰 آخر الأخبار
+  </div>
+
+  <div id="news">
+    <div class="loading">
+      جارٍ تحميل الأخبار... ⏳
+    </div>
+  </div>
+
+</section>
 
 <footer>
   Vision Search 🚀
 </footer>
 
   </main>  <script>
+
     function searchWeb(event) {
       event.preventDefault();
 
@@ -168,8 +228,6 @@
       const query = input.value.trim();
 
       if (!query) {
-        document.getElementById("message").textContent =
-          "⚠️ اكتب شيئًا للبحث أولًا.";
         input.focus();
         return;
       }
@@ -184,5 +242,92 @@
         "https://www.google.com/search?q=" +
         encodeURIComponent(query);
     }
+
+    /*
+      مصدر الأخبار:
+      Google News RSS
+    */
+
+    async function loadNews() {
+
+      const newsContainer = document.getElementById("news");
+
+      const rssUrl =
+        "https://news.google.com/rss?hl=ar&gl=DZ&ceid=DZ:ar";
+
+      const apiUrl =
+        "https://api.rss2json.com/v1/api.json?rss_url=" +
+        encodeURIComponent(rssUrl);
+
+      try {
+
+        const response = await fetch(apiUrl);
+
+        if (!response.ok) {
+          throw new Error("News request failed");
+        }
+
+        const data = await response.json();
+
+        if (!data.items || data.items.length === 0) {
+          throw new Error("No news");
+        }
+
+        newsContainer.innerHTML = "";
+
+        data.items.slice(0, 10).forEach(function(article) {
+
+          const card = document.createElement("a");
+
+          card.className = "news-card";
+          card.href = article.link;
+          card.target = "_blank";
+          card.rel = "noopener noreferrer";
+
+          const title = document.createElement("h3");
+          title.textContent = article.title;
+
+          const description = document.createElement("p");
+          description.textContent =
+            article.description
+              ? article.description.replace(/<[^>]*>/g, "").slice(0, 160)
+              : "اضغط لقراءة الخبر.";
+
+          const date = document.createElement("span");
+          date.className = "news-date";
+          date.textContent =
+            article.pubDate
+              ? new Date(article.pubDate).toLocaleString("ar-DZ")
+              : "";
+
+          card.appendChild(title);
+          card.appendChild(description);
+          card.appendChild(date);
+
+          newsContainer.appendChild(card);
+
+        });
+
+      } catch (error) {
+
+        newsContainer.innerHTML = `
+          <div class="error">
+            ⚠️ تعذر تحميل الأخبار الآن.
+            <br>
+            حاول تحديث الصفحة بعد قليل.
+          </div>
+        `;
+
+      }
+    }
+
+    loadNews();
+
+    /*
+      تحديث الأخبار كل 10 دقائق
+    */
+
+    setInterval(loadNews, 10 * 60 * 1000);
+
   </script></body>
 </html>
